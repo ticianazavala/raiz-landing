@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAÍZ — Piezas únicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <section class="hero">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">Raíz</div>
+      <ul class="nav-links">
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Proyectos</a></li>
+        <li><a href="#">Cursos</a></li>
+        <li><a href="#">Cápsula</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO BODY -->
+    <div class="hero-body">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <h1 class="hero-title">
+          Dale un toque<br>
+          moderno y creá<br>
+          piezas únicas
+        </h1>
+        <hr class="hero-divider" />
+        <p class="hero-subtitle">Cada mueble puede tener más de una vida</p>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-right">
+
+        <!-- SPHERES -->
+        <div class="spheres">
+          <button
+            class="sphere sphere-amarillo active"
+            data-img="assets/mueble-amarillo.png"
+            aria-label="Ver mueble amarillo"
+          ></button>
+          <button
+            class="sphere sphere-damero"
+            data-img="assets/mueble-verde.png"
+            aria-label="Ver mueble verde con damero"
+          ></button>
+          <button
+            class="sphere sphere-azul"
+            data-img="assets/mueble-azul.png"
+            aria-label="Ver mueble azul"
+          ></button>
+          <button
+            class="sphere sphere-rosa"
+            data-img="assets/mueble-rosa.png"
+            aria-label="Ver mueble rosa"
+          ></button>
+        </div>
+
+        <!-- FURNITURE -->
+        <div class="furniture-wrap">
+          <img
+            id="furniture-img"
+            class="furniture-img"
+            src="assets/mueble-amarillo.png"
+            alt="Mueble restaurado por RAÍZ"
+          />
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    const img = document.getElementById('furniture-img');
+    const spheres = document.querySelectorAll('.sphere');
+
+    spheres.forEach(sphere => {
+      sphere.addEventListener('click', () => {
+        const target = sphere.getAttribute('data-img');
+
+        // Skip if already active
+        if (sphere.classList.contains('active')) return;
+
+        // Update active state
+        spheres.forEach(s => s.classList.remove('active'));
+        sphere.classList.add('active');
+
+        // Fade out → swap → fade in
+        img.classList.add('fading');
+
+        setTimeout(() => {
+          img.src = target;
+          img.classList.remove('fading');
+        }, 250);
+      });
+    });
+  </script>
+
+</body>
+</html>

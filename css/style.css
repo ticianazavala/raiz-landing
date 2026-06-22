@@ -1,0 +1,243 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f0e0;
+  color: #111;
+  min-height: 100vh;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 5vw;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 0 0;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f18446;
+  font-style: italic;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover {
+  color: #f18446;
+}
+
+/* ===== HERO BODY ===== */
+.hero-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+}
+
+/* ===== LEFT COLUMN ===== */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #111;
+  max-width: 600px;
+}
+
+.hero-divider {
+  width: min(500px, 80%);
+  height: 3px;
+  background-color: #f18446;
+  margin-top: 1.5rem;
+  border: none;
+}
+
+.hero-subtitle {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #222;
+  letter-spacing: 0.01em;
+}
+
+/* ===== RIGHT COLUMN ===== */
+.hero-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+/* ===== SPHERES ROW ===== */
+.spheres {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+  /* Align to the right, matching the reference */
+  align-self: flex-end;
+  padding-right: 2rem;
+}
+
+.sphere {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+  padding: 0;
+  background: none;
+}
+
+.sphere:hover {
+  transform: scale(1.08);
+}
+
+.sphere.active {
+  box-shadow: 0 0 0 3px #111;
+}
+
+/* Sphere — Amarillo (sólido) */
+.sphere-amarillo {
+  background-color: #fed212;
+}
+
+/* Sphere — Damero */
+.sphere-damero {
+  background-image:
+    repeating-conic-gradient(#000 0% 25%, #fff 0% 50%);
+  background-size: 20px 20px;
+}
+
+/* Sphere — Azul */
+.sphere-azul {
+  background-color: #264d9d;
+}
+
+/* Sphere — Rosa ondulado */
+.sphere-rosa {
+  background: #f3a0c2;
+  position: relative;
+  overflow: hidden;
+}
+
+.sphere-rosa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cpath d='M12 0 Q18 17.5 12 35 Q6 52.5 12 70' stroke='%23fff' stroke-width='6' fill='none'/%3E%3Cpath d='M28 0 Q34 17.5 28 35 Q22 52.5 28 70' stroke='%23fff' stroke-width='6' fill='none'/%3E%3Cpath d='M44 0 Q50 17.5 44 35 Q38 52.5 44 70' stroke='%23fff' stroke-width='6' fill='none'/%3E%3Cpath d='M60 0 Q66 17.5 60 35 Q54 52.5 60 70' stroke='%23fff' stroke-width='6' fill='none'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+/* ===== FURNITURE IMAGE ===== */
+.furniture-wrap {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+}
+
+.furniture-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+.furniture-img.fading {
+  opacity: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero-body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 2rem;
+  }
+
+  .hero-right {
+    order: -1;
+  }
+
+  .spheres {
+    align-self: center;
+    padding-right: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+  }
+
+  .sphere {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
